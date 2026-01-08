@@ -1,0 +1,155 @@
+{
+    "character_id": "bf231f49-ee23-40a5-b8d1-069569deabec",
+    "name": "Test Hero",
+    "identity": {
+        "background": "",
+        "personality_traits": [],
+        "ideals": [],
+        "bonds": [],
+        "flaws": [],
+        "languages_spoken": [],
+        "first_name": "Test",
+        "last_name": "Hero"
+    },
+    "classes": {},
+    "strength": 16,
+    "dexterity": 14,
+    "constitution": 15,
+    "intelligence": 12,
+    "wisdom": 10,
+    "charisma": 8,
+    "physical_status": {
+        "max_health": 100.0,
+        "current_health": 100.0,
+        "temp_health": 0.0,
+        "nonlethal_damage": 0.0,
+        "hunger": 100.0,
+        "thirst": 100.0,
+        "stamina": 100.0,
+        "bladder": 0.0,
+        "sleep": 100.0,
+        "libido": 50.0
+    },
+    "mental_status": {
+        "happiness": 50,
+        "relaxation": 50,
+        "courage": 50,
+        "inspiration": 50,
+        "curiosity": 50,
+        "social": 50,
+        "hope": 50,
+        "focus": 50,
+        "sadness": 50,
+        "loneliness": 50,
+        "anger": 50,
+        "shame": 50,
+        "fear": 50,
+        "boredom": 50,
+        "disgust": 50,
+        "stress": 50,
+        "arousal": 50
+    },
+    "inventory": {},
+    "equipment": {},
+    "body_slots": {
+        "eyes": [],
+        "face": [],
+        "hat": [],
+        "neck": [],
+        "shoulders": [],
+        "chest": [],
+        "upper_undergarment": [],
+        "top": [],
+        "arms": [],
+        "left_wrist": [],
+        "right_wrist": [],
+        "left_hand": [],
+        "right_hand": [],
+        "midsection": [],
+        "waist": [],
+        "bottoms": [],
+        "crotch": [],
+        "left_thigh": [],
+        "right_thigh": [],
+        "knees": [],
+        "left_ankle": [],
+        "right_ankle": [],
+        "left_foot": [],
+        "right_foot": [],
+        "rings": [],
+        "piercings": []
+    },
+    "feats": [
+        "Power Attack",
+        "Cleave"
+    ],
+    "special_abilities": [
+        "Darkvision",
+        "Unarmed Strike"
+    ],
+    "xp": 0,
+    "ruleset": "3.5e",
+    "hunger": 0,
+    "thirst": 0,
+    "journal": [],
+    "relationships": {
+        "corva": {
+            "npc_id": "corva",
+            "affinity": 55,
+            "mood": 0,
+            "state": "Neutral",
+            "attracted": true,
+            "intimacy_level": "EMOTIONAL_OPENNESS",
+            "promiscuity_level": "ROMANTIC",
+            "style": "Unknown",
+            "orientation": "Unknown",
+            "preferences": {
+                "likes": [],
+                "dislikes": [],
+                "turn_ons": [],
+                "turn_offs": []
+            },
+            "flags": [],
+            "milestones": [],
+            "history": []
+        }
+    },
+    "reputation_tracker": {
+        "reputations": {
+            "Thieves Guild": {
+                "faction_name": "Thieves Guild",
+                "score": 40,
+                "standing": "Valued",
+                "notes": [
+                    "Did a favor for the boss"
+                ]
+            },
+            "City Guard": {
+                "faction_name": "City Guard",
+                "score": -20,
+                "standing": "Tolerated",
+                "notes": [
+                    "Got caught sneaking around"
+                ]
+            }
+        }
+    },
+    "position": {
+        "x": 0,
+        "y": 0
+    },
+    "world": "ilymnia",
+    "discord_username": "@testuser",
+    "is_public": false,
+    "playable": true,
+    "tags": [
+        "fighter",
+        "mysterious",
+        "goblin-raised"
+    ],
+    "hometown": "Kettleblight",
+    "last_login": "2025-05-11T01:10:50.398323",
+    "date_created": "2025-05-11",
+    "date_modified": "2025-05-11T01:10:50.398323",
+    "backstory": "Raised by goblins, trained by monks. A mystery wrapped in a punch."
+}

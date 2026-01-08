@@ -1,0 +1,99 @@
+{
+    "name": "Bilgerat's Cellar",
+    "description": "A cramped cellar filled with goblin junk, dust, and the smell of damp stone.",
+    "character_sheets": [
+        "Rynn Dragonwhisper"
+    ],
+    "objects": [
+        "Rope",
+        "Crate",
+        "Candle"
+    ],
+    "lighting": "dim",
+    "time_of_day": "night",
+    "map": [
+        [
+            "w",
+            "w",
+            "w",
+            "w",
+            "w",
+            "w",
+            "w",
+            "w",
+            "w"
+        ],
+        [
+            "w",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "w"
+        ],
+        [
+            "w",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "w"
+        ],
+        [
+            "w",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "w"
+        ],
+        [
+            "w",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "w"
+        ],
+        [
+            "w",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "f",
+            "w"
+        ],
+        [
+            "w",
+            "w",
+            "w",
+            "w",
+            "d",
+            "w",
+            "w",
+            "w",
+            "w"
+        ]
+    ],
+    "positions": {
+        "Rynn Dragonwhisper": {
+            "x": 3,
+            "y": 2
+        }
+    }
+}

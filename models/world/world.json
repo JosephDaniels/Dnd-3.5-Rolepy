@@ -1,0 +1,105 @@
+{
+    "regions": {
+        "Ivnn Duarre": {
+            "dialect": "Ivnnic Highlander",
+            "description": "A coastal highland region of wind-scoured cliffs, stone towers, and ancestral burial cairns."
+        },
+        "Rurrmood": {
+            "dialect": "Rurrmoodi Dwarvish",
+            "description": "A mountainous land of deep tunnels, fortress-holds, and iron-willed people."
+        },
+        "Burnwood": {
+            "dialect": "Ember Common",
+            "description": "A densely forested and fire-prone region where nature and flame dance a dangerous waltz."
+        },
+        "Elven Woods": {
+            "dialect": "Elder Sylvan",
+            "description": "A sprawling woodland suffused with ancient fey energy, timeless and treacherous."
+        },
+        "Sword Coast": {
+            "dialect": "Coastal Trade Tongue",
+            "description": "Western coastal territories dotted with bustling port towns, pirate hideouts, and naval fortresses."
+        },
+        "Stygian Gate": {
+            "dialect": "Unknown",
+            "description": "A cursed and collapsing realm of black magic, centered on an ancient void-scarred gate."
+        }
+    },
+    "biomes": {
+        "Boreal Rainforest": {
+            "climate": "Cold, wet, and mist-drenched",
+            "flora": [
+                "black pine",
+                "ghost moss",
+                "vetchroot"
+            ],
+            "fauna": [
+                "dire elk",
+                "shadow lynx",
+                "ashen ravens"
+            ]
+        }
+    },
+    "weather": {
+        "Burnwood": {
+            "current": "Freezing rain",
+            "temperature": "-2\u00b0C",
+            "visibility": "Low",
+            "effects": [
+                "disadvantage on ranged attacks",
+                "extinguishes open flames"
+            ]
+        }
+    },
+    "provinces": {
+        "Gravemarch Province": {
+            "capital": "Aetherholt",
+            "notes": "Once a necropolis, now a thriving city built atop the bones of old empires.",
+            "settlements": [
+                "Aetherholt",
+                "Greave's Hollow"
+            ]
+        }
+    },
+    "settlements": {
+        "Aetherholt": {
+            "name": "Aetherholt",
+            "type": "City",
+            "population": 12000,
+            "biome": "Boreal Rainforest",
+            "features": [
+                "obsidian bell tower",
+                "arcane college",
+                "ruined catacombs"
+            ],
+            "notes": "Known for its reformed necromancers and undead labor laws."
+        },
+        "Greave's Hollow": {
+            "name": "Greave's Hollow",
+            "type": "Thorp",
+            "population": 83,
+            "biome": "Boreal Rainforest",
+            "features": [
+                "collapsed mine",
+                "stone circle"
+            ],
+            "notes": "Superstitious, isolated, and possibly cursed."
+        }
+    },
+    "points_of_interest": {
+        "Shrine of the Waking Flame": {
+            "type": "Temple",
+            "region": "Burnwood",
+            "biome": "Boreal Rainforest",
+            "danger_level": 3,
+            "description": "An overgrown temple where fire blooms unnaturally from water."
+        },
+        "Blackmaw Sink": {
+            "type": "Cave",
+            "region": "Burnwood",
+            "biome": "Boreal Rainforest",
+            "danger_level": 7,
+            "description": "A collapsed abyss that breathes out noxious gas and the sound of whispers."
+        }
+    }
+}
