@@ -1,0 +1,102 @@
+**AIDM Relationship & NPC System TODO**
+
+This is a working list of all the components and systems we want to build to support deep, lifelike NPCs and relationship-based interactions in the AIDM project. These systems aim to create emotionally intelligent, fully reactive characters that can roleplay as convincingly as a human player.
+
+---
+
+### 1. Relationship System
+
+**Purpose:** To track and simulate dynamic emotional and social connections between the player and each NPC.
+
+* **Affinity** is the long-term trust/bond level, ranging from -100 (pure hatred) to +100 (unbreakable devotion). It changes slowly and reflects overall connection.
+* **Mood** reflects short-term feelings and reactions. Mood is reactive to events (e.g., insults, gifts, romantic gestures) and decays or recovers over time.
+* **Milestones** are key moments that define the relationship—e.g., "Saved during battle," "Shared a first kiss," "Had a falling out."
+* **Flags/Tags** include emotional traits like jealous, obsessive, flirty, or guarded. These influence dialogue and decisions.
+* **Relationship States** could be high-level categories like "Friend," "Romantic Tension," "In Love," "Enemies," or "Estranged."
+* **Orientation Matching** helps determine if an NPC is even open to romance with the player (based on orientation vs. player gender/presentation).
+* **Relationship Style** determines how they behave in relationships (poly, mono, emotionally avoidant, clingy, etc.).
+* **Intimacy Tracking** includes romantic and sexual history (e.g., have they kissed? Slept together? Did it go well or badly?)
+
+---
+
+### 2. Faction Reputation System
+
+**Purpose:** Reflects how entire groups (like factions, cities, cults) view the player based on choices, alliances, and public actions.
+
+* **Reputation Score:** A scale from -100 to +100 to show a faction’s trust or hostility.
+* **Standing Tiers:** Ranges like Hated, Distrusted, Neutral, Respected, Exalted.
+* **Event Hooks:** Quests, crimes, diplomacy, or sabotage affect rep dynamically.
+* **Historical Notes:** Logs reputation-shaping moments (e.g., "Killed two guards," "Donated to temple").
+* **Rep Influences NPCs:** NPCs loyal to a faction adjust their behavior based on your rep—e.g., better prices, more aggression, locked-out quests.
+* **Faction Relationships:** Internal faction dynamics may also cause shifts—e.g., earning favor with one may anger their rival.
+
+---
+
+### 3. NPC Core Model
+
+**Purpose:** Define the full set of stats, needs, traits, and unique data for each NPC in the world.
+
+**Includes:**
+
+* Core Stats: STR, DEX, CON, INT, WIS, CHA
+* Skills: Proficiencies or ranks
+* Feats and Abilities: Combat or utility traits
+* Health and Survival: HP, fatigue, hunger, thirst, injuries
+* Mood/Emotion: Current mental/emotional state
+* Personality: Traits (e.g., brave, bitter, curious), flaws (e.g., jealous, impulsive)
+* Memory/Journal: Stores remembered events, secrets, confessions, and shared history
+* Relationships: Track relationship to player *and* to other NPCs
+* Orientation: Straight, gay, bi, pan, ace (affects attraction and romance options)
+* Relationship Style: Mono/poly/etc., affects behavior in romantic scenes
+* Preferences: Likes/dislikes, turn-ons/offs (e.g., "Likes kindness, hates liars")
+* Inventory: Gear, items, keepsakes, gifts from player
+* Religion, Philosophy, Trauma: For worldviews and emotional depth
+* Speech Tags: Affects how they talk (e.g., "flowery," "stoic," "rambles")
+
+---
+
+### 4. SmartNPC Engine
+
+**Purpose:** Powers reactive, AI-driven NPC dialogue that adapts to mood, memory, relationships, and preferences.
+
+* SmartNPC object wraps NPC profile data and chat history
+* System prompt is generated dynamically using NPC traits, mood, memories, and preferences
+* Memory/relationship state is injected to make conversations personal and consistent
+* Chat history is saved and used for future context
+* Mood and affinity shift based on what’s said or done
+* Persistent memory stores milestones and flags ("Rynn lied to me once")
+* Supports fallback behaviors or tag-based scripting when AI is unavailable or unclear
+
+---
+
+### 5. GameBot Integration
+
+**Purpose:** Seamlessly plug the SmartNPC and relationship systems into your existing bot framework.
+
+* Add NPC manager to track active NPCs
+* Add commands to interact with NPCs:
+
+  * `!talkto <npc>`: Opens a conversation
+  * `!relationship <npc>`: Shows current status with that NPC
+  * `!npcinfo <npc>`: View their full character sheet/personality
+  * `!flirt`, `!gift`, `!ask`, `!confess`, `!apologize`, `!touch`, `!kiss` — support romantic or dramatic moments
+* Sync mood/affinity shifts from events or dialogue
+* Allow scenes or modules to define active NPCs and set relationships at load
+* Let NPCs initiate conversation (interruptions, confessions, jealousy scenes)
+
+---
+
+### 6. Optional Advanced Features
+
+* Rival NPCs that compete for player affection or conflict with each other
+* Triangles and polycule tension handling ("Why are you spending so much time with her?")
+* Sex/intimacy history, including emotional fallout ("That night meant nothing to you?")
+* Trauma systems for triggers and trust barriers
+* Custom arcs: scripted scenes unlocked by relationship states or milestones
+* Daily routines and emotional decay (NPCs get lonely, depressed, energetic)
+* Attachment styles: secure, anxious, avoidant—shapes how they love or break
+* Emotional scripting: NPCs can spiral, confess, explode, forgive, or beg
+
+---
+
+More items will be added as development proceeds. Goal: Make every NPC feel like someone you could fall in love with, fight with, or be haunted by for the rest of your campaign.

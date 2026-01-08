@@ -1,0 +1,69 @@
+**Intimacy Levels for AIDM Relationship System**
+
+This list defines levels of emotional and physical intimacy between the player and NPCs. These levels are not strictly linear—someone can experience emotional closeness without sexual contact, or vice versa. They are tracked separately from affinity and attraction, and should influence relationship dynamics, AI responses, and emotional arcs.
+
+---
+
+### **0 — No Intimacy**
+
+* The relationship is neutral or distant.
+* No meaningful emotional or physical closeness.
+* Can include strangers, enemies, or purely transactional NPCs.
+
+### **1 — Casual Familiarity**
+
+* Friendly gestures: greetings, small talk, light banter.
+* Mild personal interest, occasional shared moments.
+* Could include handshakes, shoulder pats, or first names.
+
+### **2 — Emotional Openness**
+
+* Begins trusting player with personal stories or fears.
+* May offer favors without explicit reward.
+* Signs of vulnerability or subtle attachment.
+
+### **3 — Deep Emotional Bond**
+
+* Emotional intimacy is high: they confide in you deeply.
+* Player is a source of safety or emotional validation.
+* Includes platonic love, loyalty, familial closeness.
+
+### **4 — Physical Affection (Non-Sexual)**
+
+* Hugs, hand-holding, cuddling, touch-based comfort.
+* May occur without romantic or sexual attraction.
+* Indicates strong physical trust and safety.
+
+### **5 — Romantic Tension / Flirting**
+
+* Strong emotional pull with flirty, affectionate behavior.
+* Longing looks, pet names, testing boundaries.
+* Can exist even if no physical intimacy has happened yet.
+
+### **6 — First Sexual Contact**
+
+* Kiss, sexual touch, or other intimate exploration.
+* Changes the emotional dynamic regardless of affection level.
+* May or may not be meaningful depending on context.
+
+### **7 — Consummated Intimacy**
+
+* Full sexual contact or lovemaking has occurred.
+* Emotional and/or physical intensity is high.
+* Can deepen or complicate the relationship depending on style/preferences.
+
+### **8 — Ongoing Physical/Emotional Partnership**
+
+* Relationship is regularly physical and emotionally entwined.
+* NPC may show possessiveness, jealousy, comfort, or deep bonding.
+* Potential for poly/mono conflict, attachment behaviors.
+
+### **9 — Devotion / Obsession**
+
+* NPC is deeply bonded, dependent, or obsessed with the player.
+* Could be healthy devotion or toxic obsession.
+* Can override fear, logic, or morals depending on flags.
+
+---
+
+These levels are tracked separately from "affinity" or "mood." They can go up or down based on choices, behavior, and shared events. Some NPCs may cap out at level 3 or 4 based on orientation, trauma, or personal rules.
