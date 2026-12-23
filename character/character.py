@@ -117,7 +117,7 @@ class Character:
 
         self.date_modified = datetime.now().isoformat()
         filename = self.name.lower().replace(" ", "_") + ".json"
-        os.makedirs("character_sheets", exist_ok=True)
+        os.makedirs("data/character_sheets", exist_ok=True)
         path = os.path.join("character_sheets", filename)
 
         data = self.__dict__.copy()

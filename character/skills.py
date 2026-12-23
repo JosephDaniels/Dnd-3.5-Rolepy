@@ -1,3 +1,4 @@
+
 MULTIAREA_SKILL_CATEGORIES = ["craft", "knowledge", "profession", "perform"]
 
 SKILL_KEY_ABILITIES = {  ## All skills and their related abilities
