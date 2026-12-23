@@ -2,6 +2,8 @@ import os
 import tkinter as tk
 from tkinter import ttk, messagebox
 
+from character.races import * ## Include import character relevant CONSTANTS!! blinge
+
 import sys
 # Add the project root (the folder containing 'src') to sys.path
 current_file = os.path.abspath(__file__)
@@ -31,19 +33,25 @@ class ClassRaceGenderWindow(tk.Toplevel):
         self.class_combo.pack()
 
         tk.Label(self, text="Choose your race:", bg="#1e1e1e", fg="white").pack(pady=(10, 0))
-        self.race_combo = ttk.Combobox(self, textvariable=self.race_var, values=["Human", "Elf", "Dwarf", "Halfling", "Half-Orc", "Tiefling"], state="readonly")
+        race_display = sorted(r.title() for r in ALL_CHARACTER_RACES)
+        self.race_combo = ttk.Combobox(
+            self,
+            textvariable=self.race_var,
+            values=race_display,
+            state="readonly",
+            width=30)
         self.race_combo.current(0)
         self.race_combo.pack()
 
         tk.Label(self, text="Choose your gender:", bg="#1e1e1e", fg="white").pack(pady=(10, 0))
-        self.gender_combo = ttk.Combobox(self, textvariable=self.gender_var, values=["Male", "Female", "Nonbinary", "Other"], state="readonly")
+        self.gender_combo = ttk.Combobox(self, textvariable=self.gender_var, values=["Male", "Female", "Nonbinary", "Agender", "Transgender Female", "Transgender Male"], state="readonly")
         self.gender_combo.current(0)
         self.gender_combo.pack()
 
         tk.Button(self, text="Continue", command=self.finish).pack(pady=20)
 
     def get_class_names(self):
-        class_dir = os.path.join("models", "dnd_classes")
+        class_dir = os.path.join(project_root, "data", "dnd_classes")
         classes = []
         if os.path.exists(class_dir):
             for file in os.listdir(class_dir):
@@ -68,7 +76,7 @@ class ClassRaceGenderWindow(tk.Toplevel):
 
         class_key = class_name.lower()
         try:
-            filepath = os.path.join("models", "dnd_classes", f"dnd35srd_character_class_progression_{class_key}.csv")
+            filepath = os.path.join(project_root, "data", "dnd_classes", f"dnd35srd_character_class_progression_{class_key}.csv")
             char.load_class_progression(class_name, filepath)
             char.add_class_level(class_name)
         except Exception as e:
@@ -76,4 +84,4 @@ class ClassRaceGenderWindow(tk.Toplevel):
             return
 
         self.destroy()
-        Roll_or_Point_Buy_Prompt(self.master, char)
+        Roll_or_Point_Buy_Prompt(self.master, char) ## Finish Line Pass the baton

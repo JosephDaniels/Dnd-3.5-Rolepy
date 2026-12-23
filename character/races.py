@@ -1,18 +1,21 @@
 STANDARD_CHARACTER_RACES = ['human', 'dwarf', 'half orc', 'gnome', 'halfling',
-                            'high elf']  # the standard elf is technically a moon elf.
+                            'moon elf']  # the standard elf is technically a moon elf.
 
-ELVEN_RACES = ['moon elf', 'sun elf', 'night elf', 'wood elf', 'blood elf']
+ELVEN_RACES = ['moon elf', 'sun elf', 'night elf', 'wood elf', 'blood elf', 'highborne elf', "void elf"]
 
-NONSTANDARD_CHARACTER_RACES = ['dragonborn', 'tiefling', 'tabaxi']
+NONSTANDARD_CHARACTER_RACES = ['dragonborn', 'tiefling', 'tabaxi', 'drow']
 
-EVIL_CHARACTER_RACES = ['drow', 'orc', 'goblin', 'gnoll', 'kobold', 'demon', 'vampire']
+FURRY_RACES = ['horse', "fox", "dog", "cat", "puppycat", "hyena", "bear", "bird", "panda", "raccoon", "mouse"]
+
+EVIL_CHARACTER_RACES = ['bugbear', 'orc', 'goblin', 'gnoll', 'kobold', 'demon', 'vampire']
 
 ALL_NONEVIL_CHARACTER_RACES = STANDARD_CHARACTER_RACES + ELVEN_RACES + NONSTANDARD_CHARACTER_RACES
 
 ALL_CHARACTER_RACES = STANDARD_CHARACTER_RACES + \
                       ELVEN_RACES + \
                       NONSTANDARD_CHARACTER_RACES + \
-                      EVIL_CHARACTER_RACES
+                      EVIL_CHARACTER_RACES + \
+                      FURRY_RACES
 
 RACE_BENEFITS = {
     "human": ("human_bonus_feat",

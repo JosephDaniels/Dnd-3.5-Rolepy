@@ -16,6 +16,7 @@ class Character:
         self.identity = CharacterIdentity()
 
         self.classes = {}
+        self.class_progressions = {}
 
         self.strength = -1
         self.dexterity = -1

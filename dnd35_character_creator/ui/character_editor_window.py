@@ -22,10 +22,14 @@ class CharacterEditorWindow(tk.Toplevel):
         notebook.add(stats_tab, text="Attributes")
         notebook.add(backstory_tab, text="Backstory")
 
+        print("Character attrs:", dir(self.character))
+        print("Character vars:", vars(self.character))
+        classes_dict = getattr(self.character, "classes", {}) or {}
+        class_display = ", ".join(f"{cls} {lvl}" for cls, lvl in classes_dict.items()) or "None"
         self.fields = {
             "Name": tk.StringVar(value=self.character.name),
             "Race": tk.StringVar(value=self.character.identity.race),
-            "Class": tk.StringVar(value=", ".join(self.character.character_class)),
+            "Class": tk.StringVar(value=class_display),
             "Age": tk.StringVar(value=str(self.character.identity.age)),
             "Gender": tk.StringVar(value=self.character.identity.gender),
             "Eye Colour": tk.StringVar(value=self.character.identity.eye_colour),
