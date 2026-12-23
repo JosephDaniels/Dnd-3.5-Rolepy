@@ -5,7 +5,7 @@ from discord.ext import commands
 from TOKEN import DISCORD_BOT_TOKEN
 
 from commands import user_commands, cheat_commands, dice_commands, inventory_commands, roleplay_commands, combat_commands, dm_commands, scene_commands
-from models.dungeon_master.AIDM import AIDM
+# from models.dungeon_master.AIDM import AIDM ## prolly dont use this cuz Tokens are expensive vro and im poor bih
 from models.world.scene import Scene
 
 LOGIN_FILE = "data/logged_in.json"
@@ -18,7 +18,7 @@ if os.path.exists(LOGIN_FILE):
 
 class GameBot(commands.Bot):
     async def setup_hook(self):
-        self.dm = AIDM(debug=True)
+        # self.dm = AIDM(debug=True)
         self.current_scene = None
         try:
             await user_commands.setup(self)
@@ -64,6 +64,18 @@ async def on_ready():
 async def on_message(message):
     if message.author.bot:
         return
+
+    content = message.content
+
+    # Detect dice commands without a space
+    if content.startswith("!roll"):
+
+        # Only modify commands that don't already have a space
+        if len(content) > 5 and content[5] != " ":
+
+            # Insert a space after !roll
+            message.content = "!roll " + content[5:]
+
     await bot.process_commands(message)
 
 @bot.command(name="reload")

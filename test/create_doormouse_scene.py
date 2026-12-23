@@ -1,7 +1,7 @@
 from scene import Scene
 
 bilgerat_scene = Scene(
-    name="Bilgerat's Cellar",
+    name="Doormouse's Cellar",
     description="Below the crooked floorboards of a crumbling shack lies Bilgerat’s private cellar—musty, dimly lit, and suspiciously well-stocked. The air is thick with the scent of old wood, pork grease, and candlewax. Dust motes drift lazily through narrow shafts of light from a cracked window, while the locked cellar door creaks ominously with every passing breeze above.",
     characters=[
         "Doormouse: Alert, Watchful, Fast - A twitchy little gray rodent with bright, intelligent eyes. Skitters between shadows, hides under table or in cabinet.",
@@ -29,4 +29,4 @@ bilgerat_scene = Scene(
 )
 
 # Save the scene
-bilgerat_scene.save_to_file("../scenes/bilgerats_cellar.json")
+bilgerat_scene.save_to_file("../scenes/doormouse_cellar.json")

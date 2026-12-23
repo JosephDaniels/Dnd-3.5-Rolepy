@@ -2,41 +2,44 @@
 
 Dnd 3.5 Rolepy Module
 
+Last Updated 2026 - 12 - 22
+
+Latest Changelog:
+
+Nothing yet
+
 Commands
 
-*** Starred commands haven't been implemented. ***
-
-*** Three stars is just in the imagination stage.
-** Two stars means the backend has been completed.
-
-* One star means that there's still some implementations needed.
-
-!Hello - Says hello back to you.
+WORKING COMMANDS
+!help - Sends you a list of current commands.
 
 !coinflip
-!rolld3
-!rolld4
-!rolld6
-!rolld8
-!rolld10
-!rolld12
-!rolld20
-!rolld100
-!rolld1000
+!roll d3
+!roll d4
+!roll d6
+!roll d8
+!roll d10
+!roll d12
+!roll d20
+!roll d100
+!roll d1000
+
+BROKEN COMMANDS
+!Hello - Says hello back to you.
+
+!me - Shows the currently logged in profile. 
+!whois [username]    - Views a target profile
+!availablecharacters - Shows you a list of the characters you are able to login. 
+!editprofile - Edits your profile once logged in. 
+!whereami - DMs you a description of the current room.
 
 !login [username]    - Logs you in to the game as a character. *
 !logout - Logs you out. *
 
-!whois [username]    - Views a target profile ***
-
-!availablecharacters - Shows you a list of the characters you are able to login. ***
-!editprofile - Edits your profile once logged in. ***
-!whereami - DMs you a description of the current room. ***
-!help - Sends you a list of current commands.
-!me - Shows the currently logged in profile. ***
-
 [secret commands]
 !fliptable
+
+
 
 # Single‑Player User Commands: Test Plan
 
@@ -115,3 +118,21 @@ Prerequisite: User is logged in or spawned.
 
 > **Tip:** After each test, inspect `data/logged_in.json` and `characters/` folder to confirm persistence. Adjust file permissions and error handling if tests reveal failures.
 > Run through tests on both Windows and Unix environments to ensure path handling is robust.
+
+
+WISH LIST
+
+
+Separate out the logic systems of DnD 3.5, 5E and cWoD
+
+Make them separate bots
+
+E.G. DnD35Bot Dnd5EBot and cWoDBot
+
+
+TO DO:
+
+Remake the rolepy Dice to make it accept both !rolld20 and !roll d20 noone like a picky engine
+Enable character tracking
+Put some other tracking in too like inventory and health status
+maybe some way to enable context within the scene

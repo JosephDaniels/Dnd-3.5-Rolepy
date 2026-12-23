@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
-from models.identity import CharacterIdentity
+from character.identity import CharacterIdentity
 from ui.character_editor_window import CharacterEditorWindow
 
 class IdealsWindow(tk.Toplevel):

@@ -14,7 +14,7 @@ With the new update, it now has the ability to roll d10s in the WoD system.
 """
 
 
-def parse_dice_command(command_line):  ## for example rolld6 or roll2d6
+def parse_dice_command(command_line, debug = False):  ## for example rolld6 or roll2d6
     '''
 Rolls multiple dice, and then adds a modifier on at the end.
 
@@ -22,7 +22,12 @@ I plan on making another command for magic missiles that adds the modifier
 on EVERY dice roll. Not sure what to call that one yet.
 
     '''
-    command_line = command_line.replace("!roll", "", 1).strip()  ## Remove leading exclamation
+    if debug == True:
+        print("received '%s' dice command string." % command_line)
+    command_line = command_line.replace("!roll", "", 1)  ## Remove leading exclamation and roll command
+    command_line = command_line.strip() ## Removes whitespace
+    if debug == True:
+        print("command looks like '%s' after removing '!roll'." % command_line)
     num_dice, rest_of_line = command_line.split('d')  ## Splits number dice and dice type
     dice_total = 0
     dice_results = []
@@ -151,6 +156,17 @@ def roll_wod_dice(dice_pool, eight_again=False, nine_again=False):
 
     return rolled_dice, successes, rerolls
 
+def roll_stats():
+    stats = []
+    rolls_detail = []
+
+    for _ in range(6):
+        rolls = sorted([random.randint(1, 6) for _ in range(4)])
+        total = sum(rolls[1:])  # drop lowest
+        stats.append(total)
+        rolls_detail.append(rolls)
+
+    return stats, rolls_detail
 
 def test_1():  # testing advantage and disadvantage rolls
     low_roll, high_roll = roll_with_advantage()
@@ -168,6 +184,17 @@ def test_3():
     dice_pool = 10
     print(roll_wod_dice(dice_pool))
 
+def test_4():
+    ## WE need both !rolld20 and !roll d20 to work
+    this_command = "!roll1d20"
+    print (parse_dice_command(this_command, debug = True))
+    this_command = "!roll 1d20"
+    print (parse_dice_command(this_command, debug=True))
+
+def test_5():
+    string = "a b c"
+    print(string.strip())
+
 
 if __name__ == "__main__":
-    test_3()
+    test_5()
