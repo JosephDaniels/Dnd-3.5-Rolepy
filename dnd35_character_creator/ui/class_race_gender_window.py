@@ -70,15 +70,22 @@ class ClassRaceGenderWindow(tk.Toplevel):
             return
 
         char = Character(self.full_name)
+        # Ensure identity exists and has the fields we need
+        if not hasattr(char, "identity") or char.identity is None:
+            from character.identity import CharacterIdentity
+            char.identity = CharacterIdentity()
+
         char.identity.full_name = self.full_name
+        char.identity.name = self.full_name
         char.identity.race = race
         char.identity.gender = gender
+        char.name = self.full_name
 
         class_key = class_name.lower()
         try:
             filepath = os.path.join(project_root, "data", "dnd_classes", f"dnd35srd_character_class_progression_{class_key}.csv")
-            char.load_class_progression(class_name, filepath)
-            char.add_class_level(class_name)
+            # Progression is loaded from the CSV on demand — not stored on the character
+            char.add_class_level(class_name, filepath)
         except Exception as e:
             messagebox.showerror("Error", f"Could not load class progression: {e}")
             return

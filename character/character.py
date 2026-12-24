@@ -16,7 +16,8 @@ class Character:
         self.identity = CharacterIdentity()
 
         self.classes = {}
-        self.class_progressions = {}
+        # class_progressions is NOT stored on the character.
+        # Progression tables are looked up from CSV files when needed.
 
         self.strength = -1
         self.dexterity = -1
@@ -76,15 +77,16 @@ class Character:
             f"INT {self.intelligence}, WIS {self.wisdom}, CHA {self.charisma}"
         )
 
-    def load_class_progression(self, class_name, filepath):
+    def _load_progression_table(self, class_name, filepath):
+        """Load a class progression table from CSV. Does not store it on the character."""
         if not os.path.exists(filepath):
             raise FileNotFoundError(f"Class progression file not found: {filepath}")
 
+        table = []
         with open(filepath, newline='', encoding='utf-8') as f:
             reader = csv.DictReader(f)
-            self.class_progressions[class_name] = []
             for row in reader:
-                self.class_progressions[class_name].append({
+                table.append({
                     "level": int(row["level"]),
                     "base_attack_bonus": row["base_attack_bonus"],
                     "fort": int(row["base_fortitude"]),
@@ -92,19 +94,106 @@ class Character:
                     "will": int(row["base_will"]),
                     "special": [s.strip() for s in row["special"].split(",")] if row["special"] else []
                 })
+        return table
 
-    def add_class_level(self, class_name):
-        if class_name not in self.class_progressions:
-            raise ValueError(f"Progression data for class '{class_name}' not loaded.")
+
+    def get_base_save_bonus(self, save_type):
+        """
+        Calculate base saving throw bonus from all character classes.
+        Supports multiclass characters.
+        """
+
+        save_type = save_type.lower()
+
+        save_columns = {
+            "fortitude": "fort",
+            "fort": "fort",
+            "reflex": "ref",
+            "ref": "ref",
+            "will": "will"
+        }
+
+        if save_type not in save_columns:
+            raise ValueError(f"Unknown saving throw: {save_type}")
+
+        column = save_columns[save_type]
+        total_bonus = 0
+
+        project_root = os.path.abspath(
+            os.path.join(os.path.dirname(__file__), "..")
+        )
+
+        progression_folder = os.path.join(
+            project_root, "data", "dnd_classes"
+        )
+
+        for class_name, class_level in self.classes.items():
+
+            filename = (
+                f"dnd35srd_character_class_progression_"
+                f"{class_name.lower().replace(' ', '_')}.csv"
+            )
+
+            filepath = os.path.join(progression_folder, filename)
+
+            table = self._load_progression_table(class_name, filepath)
+
+            if class_level < 1 or class_level > len(table):
+                raise ValueError(
+                    f"Invalid level {class_level} for {class_name}"
+                )
+
+            level_data = table[class_level - 1]
+
+            total_bonus += level_data[column]
+
+        return total_bonus
+
+    def get_saving_throw(self, save_type):
+        """
+        Calculate complete saving throw bonus:
+        Base save + relevant ability modifier.
+        """
+
+        abilities = {
+            "fortitude": "constitution",
+            "fort": "constitution",
+            "reflex": "dexterity",
+            "ref": "dexterity",
+            "will": "wisdom"
+        }
+
+        save_type = save_type.lower()
+
+        if save_type not in abilities:
+            raise ValueError(f"Unknown saving throw: {save_type}")
+
+        ability_name = abilities[save_type]
+        ability_score = getattr(self, ability_name)
+
+        base_bonus = self.get_base_save_bonus(save_type)
+        ability_mod = (ability_score - 10) // 2
+
+        return {
+            "save_type": save_type,
+            "base_bonus": base_bonus,
+            "ability_name": ability_name,
+            "ability_score": ability_score,
+            "ability_modifier": ability_mod,
+            "total_bonus": base_bonus + ability_mod
+        }
+
+
+    def add_class_level(self, class_name, filepath):
+        """Add one level in a class. Loads progression data from the CSV (not stored on the character)."""
+        table = self._load_progression_table(class_name, filepath)
 
         current_level = self.classes.get(class_name, 0)
-        class_table = self.class_progressions[class_name]
-
-        if current_level >= len(class_table):
+        if current_level >= len(table):
             print(f"⚠️ No more levels available in {class_name} progression.")
             return
 
-        level_data = class_table[current_level]
+        level_data = table[current_level]
         self.special_abilities.extend([s for s in level_data["special"] if s not in self.special_abilities])
         self.classes[class_name] = current_level + 1
 
@@ -117,8 +206,12 @@ class Character:
 
         self.date_modified = datetime.now().isoformat()
         filename = self.name.lower().replace(" ", "_") + ".json"
-        os.makedirs("data/character_sheets", exist_ok=True)
-        path = os.path.join("character_sheets", filename)
+
+        # Resolve path relative to this file (character/character.py → project root)
+        project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        folder = os.path.join(project_root, "data", "character_sheets")
+        os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, filename)
 
         data = self.__dict__.copy()
         data["identity"] = self.identity.to_dict()
@@ -141,7 +234,6 @@ class Character:
             json.dump(data, f, indent=4)
 
         print(f"Saved character to {path}")
-
     @classmethod
     def from_json(cls, filename):
         with open(filename, 'r', encoding='utf-8') as f:
@@ -212,6 +304,7 @@ class Character:
             data["journal"] = []
         return data
 
+
 if __name__ == "__main__":
     try:
         rynn = Character.from_json("character_sheets/rynn_delon_dragonwhisper.json")
@@ -219,3 +312,4 @@ if __name__ == "__main__":
         print("✅ Rynn upgraded and saved.")
     except Exception as e:
         print(f"❌ Failed to upgrade: {e}")
+

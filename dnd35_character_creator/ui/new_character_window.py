@@ -8,12 +8,18 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../.
 
 from dnd35_character_creator.ui.class_race_gender_window import ClassRaceGenderWindow
 
+try:
+    from models.npc.name_generator import generate_name
+except Exception:
+    generate_name = None
+
+
 class NewCharacterWindow(tk.Toplevel):
     def __init__(self, master):
         super().__init__(master)
         self.master = master
         self.title("New Character Setup")
-        self.geometry("450x200")
+        self.geometry("450x250")
         self.configure(bg="#1e1e1e")
 
         self.character_data = {
@@ -32,11 +38,18 @@ class NewCharacterWindow(tk.Toplevel):
         )
         self.prompt_label.pack(pady=(0, 10))
 
-        self.input_widget = tk.Entry(self.container, textvariable=self.character_data["full_name"])
+        self.input_widget = tk.Entry(self.container, textvariable=self.character_data["full_name"], width=40)
         self.input_widget.pack()
+
+        if generate_name:
+            tk.Button(self.container, text="Generate Random Name", command=self.fill_random_name).pack(pady=5)
 
         self.next_button = tk.Button(self.container, text="Next", command=self.advance)
         self.next_button.pack(pady=20)
+
+    def fill_random_name(self):
+        if generate_name:
+            self.character_data["full_name"].set(generate_name(include_title=False))
 
     def advance(self):
         name = self.character_data["full_name"].get().strip()

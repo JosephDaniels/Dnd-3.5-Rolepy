@@ -20,38 +20,26 @@ class GameBot(commands.Bot):
     async def setup_hook(self):
         # self.dm = AIDM(debug=True)
         self.current_scene = None
-        try:
-            await user_commands.setup(self)
-        except Exception as e:
-            print(f"❌ Failed to load user_commands: {e}")
-        try:
-            await dm_commands.setup(self)
-        except Exception as e:
-            print(f"❌ Failed to load dm_commands: {e}")
-        try:
-            await roleplay_commands.setup(self)
-        except Exception as e:
-            print(f"❌ Failed to load roleplay_commands: {e}")
-        try:
-            await cheat_commands.setup(self)
-        except Exception as e:
-            print(f"❌ Failed to load cheat_commands: {e}")
-        try:
-            await inventory_commands.setup(self)
-        except Exception as e:
-            print(f"❌ Failed to load inventory_commands: {e}")
-        try:
-            await combat_commands.setup(self)
-        except Exception as e:
-            print(f"❌ Failed to load combat_commands: {e}")
-        try:
-            await dice_commands.setup(self)
-        except Exception as e:
-            print(f"❌ Failed to load dice_commands: {e}")
-        try:
-            await scene_commands.setup(self)
-        except Exception as e:
-            print(f"❌ Failed to load scene_commands: {e}")
+
+        extensions = [
+            "commands.user_commands",
+            "commands.dm_commands",
+            "commands.roleplay_commands",
+            "commands.cheat_commands",
+            "commands.inventory_commands",
+            "commands.combat_commands",
+            "commands.dice_commands",
+            "commands.scene_commands",
+            "commands.edit_commands",  # ← add this
+        ]
+
+        for ext in extensions:
+            try:
+                await self.load_extension(ext)
+                print(f"✅ Loaded {ext}")
+            except Exception as e:
+                print(f"❌ Failed to load {ext}: {e}")
+
         print("✅ All command modules loaded.")
 
 bot = GameBot(command_prefix="!", intents=discord.Intents.default().all())

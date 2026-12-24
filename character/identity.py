@@ -18,7 +18,7 @@ class CharacterIdentity:
 
     def __init__(self, **kwargs):
         fields = [
-            'name', 'race', 'age', 'gender', 'alignment', 'background',
+            'name', 'full_name', 'race', 'age', 'gender', 'alignment', 'background',
             'personality_traits', 'ideals', 'bonds', 'flaws', 'homeland', 'faith',
             'occupation', 'languages_spoken', 'public_history', 'private_history',
             'eye_colour', 'hair_colour', 'skin_colour', 'height', 'weight', 'build',
