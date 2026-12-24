@@ -1,0 +1,30 @@
+{
+    "character_id": "9949fbd8-c6dd-4319-826b-9bd1986fd25a",
+    "name": "Carrie",
+    "identity": {
+        "name": "Carrie",
+        "full_name": "Carrie Lancelet Croft",
+        "age": 33,
+        "gender": "Female",
+        "background": "",
+        "personality_traits": [],
+        "ideals": [],
+        "bonds": [],
+        "flaws": [],
+        "languages_spoken": [],
+        "private_history": "",
+        "description": "Nothing here yet"
+    },
+    "ruleset": "generic",
+    "campaign": "test",
+    "tags": [],
+    "playable": true,
+    "is_public": false,
+    "adoptable": false,
+    "creator_name": "",
+    "discord_username": "",
+    "owner_id": null,
+    "date_created": "2026-12-24",
+    "date_modified": "2026-12-24",
+    "last_login": "2026-12-24T06:17:02.422011"
+}

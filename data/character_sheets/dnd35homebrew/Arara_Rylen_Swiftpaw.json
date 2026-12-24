@@ -1,0 +1,350 @@
+{
+    "character_id": "91ced35e-10d1-4487-a198-890eae07ed1a",
+    "name": "Arara Rylen Swiftpaw",
+    "identity": {
+        "name": "Arara Rylen Swiftpaw",
+        "full_name": "Arara Rylen Swiftpaw",
+        "race": "Puppycat",
+        "age": 23,
+        "gender": "Female",
+        "alignment": "Neutral Good",
+        "background": "('Criminal', 'Operated outside the law, mastering stealth and cunning.')",
+        "personality_traits": "('Independent', 'Able to function and make confident decisions without relying on others.'), ('Kind', 'Showing genuine concern and compassion for others, offering help without expectation.'), ('Courageous', 'Brave and willing to face the most daunting challenges with unwavering resolve.')",
+        "ideals": "('Freedom', 'Valuing autonomy and the right of all to choose their own path.')",
+        "bonds": "('Artifact', 'Connection to a powerful relic that holds personal significance.')",
+        "flaws": "('Lustful', 'Driven by desire, unable to resist temptation even when consequences loom.')",
+        "homeland": "Pawsbury",
+        "faith": "Atheist",
+        "occupation": "Skateboarder",
+        "languages_spoken": [
+            "English",
+            "Dog",
+            "Cat"
+        ],
+        "public_history": "",
+        "private_history": "",
+        "eye_colour": "Blue",
+        "hair_colour": "Black",
+        "skin_colour": "Purple",
+        "height": "5\"9",
+        "weight": "198",
+        "build": "Curvy",
+        "notable_marks": "Dyed purple bangs, pierced lip and eyebrow",
+        "description": "Arara is mischievous and loves skateboarding inside the local mall. She’s always looking for trouble and her favorite activity is pranking the security guards until they want to pull their hair out!"
+    },
+    "ruleset": "3.5e",
+    "hardcore": false,
+    "class_progression": {},
+    "skills": {
+        "skills": {},
+        "custom_abilities": {}
+    },
+    "strength": 13,
+    "dexterity": 16,
+    "constitution": 12,
+    "intelligence": 8,
+    "wisdom": 8,
+    "charisma": 14,
+    "special_abilities": [
+        "sneak_attack+1d6",
+        "trapfinding"
+    ],
+    "is_alive": null,
+    "is_dead": null,
+    "physical_status": {
+        "max_health": 100.0,
+        "current_health": 100.0,
+        "temp_health": 0.0,
+        "nonlethal_damage": 0.0,
+        "hunger": 100.0,
+        "thirst": 100.0,
+        "stamina": 100.0,
+        "bladder": 0.0,
+        "sleep": 100.0,
+        "libido": 50.0
+    },
+    "mental_status": {
+        "happiness": 50,
+        "relaxation": 50,
+        "courage": 50,
+        "inspiration": 50,
+        "curiosity": 50,
+        "social": 50,
+        "hope": 50,
+        "focus": 50,
+        "sadness": 50,
+        "loneliness": 50,
+        "anger": 50,
+        "shame": 50,
+        "fear": 50,
+        "boredom": 50,
+        "disgust": 50,
+        "stress": 50,
+        "arousal": 50
+    },
+    "body_slots": {
+        "eyes": [],
+        "face": [],
+        "hat": [],
+        "neck": [],
+        "shoulders": [],
+        "chest": [],
+        "upper_undergarment": [],
+        "top": [],
+        "arms": [],
+        "left_wrist": [],
+        "right_wrist": [],
+        "left_hand": [],
+        "right_hand": [],
+        "midsection": [],
+        "waist": [],
+        "bottoms": [],
+        "crotch": [],
+        "left_thigh": [],
+        "right_thigh": [],
+        "knees": [],
+        "left_ankle": [],
+        "right_ankle": [],
+        "left_foot": [],
+        "right_foot": [],
+        "rings": [],
+        "piercings": []
+    },
+    "relationships": {},
+    "journal": [],
+    "experience_points": 0,
+    "position": {
+        "x": 0,
+        "y": 0
+    },
+    "world": "ilymnia",
+    "tags": [],
+    "playable": true,
+    "is_public": false,
+    "hunger": 0,
+    "thirst": 0,
+    "reputation_tracker": {
+        "reputations": {}
+    },
+    "discord_username": "",
+    "hometown": null,
+    "last_login": "2026-12-23T02:17:49.017161",
+    "date_created": "2026-12-23",
+    "date_modified": "2026-12-24T01:22:35.987719",
+    "classes": {
+        "Rogue": 1
+    },
+    "class_progressions": {
+        "Rogue": [
+            {
+                "level": 1,
+                "base_attack_bonus": "0",
+                "fort": 0,
+                "ref": 2,
+                "will": 0,
+                "special": [
+                    "sneak_attack+1d6",
+                    "trapfinding"
+                ]
+            },
+            {
+                "level": 2,
+                "base_attack_bonus": "1",
+                "fort": 0,
+                "ref": 3,
+                "will": 0,
+                "special": [
+                    "evasion"
+                ]
+            },
+            {
+                "level": 3,
+                "base_attack_bonus": "2",
+                "fort": 1,
+                "ref": 3,
+                "will": 1,
+                "special": [
+                    "sneak_attack+2d6",
+                    "trap_sense+1"
+                ]
+            },
+            {
+                "level": 4,
+                "base_attack_bonus": "3",
+                "fort": 1,
+                "ref": 4,
+                "will": 1,
+                "special": [
+                    "uncanny_dodge"
+                ]
+            },
+            {
+                "level": 5,
+                "base_attack_bonus": "3",
+                "fort": 1,
+                "ref": 4,
+                "will": 1,
+                "special": [
+                    "sneak_attack+3d6"
+                ]
+            },
+            {
+                "level": 6,
+                "base_attack_bonus": "4",
+                "fort": 2,
+                "ref": 5,
+                "will": 2,
+                "special": [
+                    "trap_sense+2"
+                ]
+            },
+            {
+                "level": 7,
+                "base_attack_bonus": "5",
+                "fort": 2,
+                "ref": 5,
+                "will": 2,
+                "special": [
+                    "sneak_attack+4d6"
+                ]
+            },
+            {
+                "level": 8,
+                "base_attack_bonus": "6/+1",
+                "fort": 2,
+                "ref": 6,
+                "will": 2,
+                "special": [
+                    "improved_uncanny_dodge"
+                ]
+            },
+            {
+                "level": 9,
+                "base_attack_bonus": "6/+1",
+                "fort": 3,
+                "ref": 6,
+                "will": 3,
+                "special": [
+                    "sneak_attack+5d6",
+                    "trap_sense+3"
+                ]
+            },
+            {
+                "level": 10,
+                "base_attack_bonus": "7/+2",
+                "fort": 3,
+                "ref": 7,
+                "will": 3,
+                "special": [
+                    "rogue_special_ability"
+                ]
+            },
+            {
+                "level": 11,
+                "base_attack_bonus": "8/+3",
+                "fort": 3,
+                "ref": 7,
+                "will": 3,
+                "special": [
+                    "sneak_attack+6d6"
+                ]
+            },
+            {
+                "level": 12,
+                "base_attack_bonus": "9/+4",
+                "fort": 4,
+                "ref": 8,
+                "will": 4,
+                "special": [
+                    "trap_sense+4"
+                ]
+            },
+            {
+                "level": 13,
+                "base_attack_bonus": "9/+4",
+                "fort": 4,
+                "ref": 8,
+                "will": 4,
+                "special": []
+            },
+            {
+                "level": 14,
+                "base_attack_bonus": "10/+5",
+                "fort": 4,
+                "ref": 9,
+                "will": 4,
+                "special": [
+                    "sneak_attack+7d6",
+                    "rogue_special_ability"
+                ]
+            },
+            {
+                "level": 15,
+                "base_attack_bonus": "11/+6/+1",
+                "fort": 5,
+                "ref": 9,
+                "will": 5,
+                "special": [
+                    "sneak_attack+8d8",
+                    "trap_sense+5"
+                ]
+            },
+            {
+                "level": 16,
+                "base_attack_bonus": "12/+7/+2",
+                "fort": 5,
+                "ref": 10,
+                "will": 5,
+                "special": [
+                    "rogue_special_ability"
+                ]
+            },
+            {
+                "level": 17,
+                "base_attack_bonus": "12/+7/+2",
+                "fort": 5,
+                "ref": 10,
+                "will": 5,
+                "special": [
+                    "sneak_attack+9d6"
+                ]
+            },
+            {
+                "level": 18,
+                "base_attack_bonus": "13/+8/+3",
+                "fort": 6,
+                "ref": 11,
+                "will": 6,
+                "special": [
+                    "trap_sense+6"
+                ]
+            },
+            {
+                "level": 19,
+                "base_attack_bonus": "14/+5/+4",
+                "fort": 6,
+                "ref": 11,
+                "will": 6,
+                "special": [
+                    "sneak_attack+10d6",
+                    "rogue_special_ability"
+                ]
+            },
+            {
+                "level": 20,
+                "base_attack_bonus": "15/+10/+5",
+                "fort": 6,
+                "ref": 12,
+                "will": 6,
+                "special": []
+            }
+        ]
+    },
+    "inventory": {},
+    "equipment": {},
+    "feats": [],
+    "xp": 0,
+    "character_class": [
+        "Rogue 1"
+    ]
+}
