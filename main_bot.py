@@ -2,11 +2,9 @@ import os
 import json
 import discord
 from discord.ext import commands
-from TOKEN import DISCORD_BOT_TOKEN
+from data.TOKEN import DISCORD_BOT_TOKEN
 
-from commands import user_commands, cheat_commands, dice_commands, inventory_commands, roleplay_commands, combat_commands, dm_commands, scene_commands
 # from models.dungeon_master.AIDM import AIDM ## prolly dont use this cuz Tokens are expensive vro and im poor bih
-from models.world.scene import Scene
 
 LOGIN_FILE = "data/logged_in.json"
 logins = {}

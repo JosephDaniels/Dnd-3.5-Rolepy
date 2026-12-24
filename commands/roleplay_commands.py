@@ -1,11 +1,10 @@
-import discord
 from discord.ext import commands
 import random
 from commands.user_commands import active_chars
 import os
 import ast
 
-from character.skills import SKILL_KEY_ABILITIES
+from models.character.dnd35srd import SKILL_KEY_ABILITIES
 
 def ability_modifier(score: int) -> int:
     return (score - 10) // 2
@@ -35,7 +34,7 @@ def build_full_profile(char) -> str:
     lines.append("")
 
     # Header
-    classes = ", ".join(f"{c} {lvl}" for c, lvl in char.classes.items()) or "None"
+    classes = ", ".join(f"{c} {lvl}" for c, lvl in char.class_progression.items()) or "None"
     lines.append(f"**{char.name}**")
     lines.append(f"Classes: {classes} (total level {char.total_level()})")
     lines.append(f"Ruleset: {char.ruleset}")
@@ -232,7 +231,7 @@ class RoleplayCommands(commands.Cog):
             return await ctx.send("Usage: `!whois <character name>`")
 
         from commands.user_commands import CHAR_DIR
-        from character.character import Character
+        from models.character.dnd35homebrew import Dnd35HomebrewCharacter
 
         def norm(s: str) -> str:
             return s.lower().replace(" ", "_").replace("-", "_").strip()
@@ -252,11 +251,11 @@ class RoleplayCommands(commands.Cog):
 
         path = os.path.join(CHAR_DIR, matches[0])
         try:
-            char = Character.from_json(path)
+            char = Dnd35HomebrewCharacter.from_json(path)
         except Exception as e:
             return await ctx.send(f"Failed to load: {e}")
 
-        classes = ", ".join(f"{c} {lvl}" for c, lvl in char.classes.items()) or "None"
+        classes = ", ".join(f"{c} {lvl}" for c, lvl in char.class_progression.items()) or "None"
         abilities = (
             f"STR {char.strength}  DEX {char.dexterity}  CON {char.constitution}  "
             f"INT {char.intelligence}  WIS {char.wisdom}  CHA {char.charisma}"

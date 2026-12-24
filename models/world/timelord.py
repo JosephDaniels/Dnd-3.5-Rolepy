@@ -1,8 +1,8 @@
 import datetime
 import json
 import random
-from character.physical_status import PhysicalStatus
-from character.mental_status import MentalStatus
+from models.character.physical_status import PhysicalStatus
+from models.character.dnd35homebrew.mental_status import MentalStatus
 
 class TimeLord:
     def __init__(self, world_state_file='world_state.json', debug=False):

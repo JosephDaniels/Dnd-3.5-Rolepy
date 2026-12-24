@@ -1,7 +1,7 @@
 import os
 import json
 from discord.ext import commands
-from character.character import Character
+from models.character.dnd35homebrew import Dnd35HomebrewCharacter
 
 HELP_LOGIN = "Usage: !login <character_name>"
 # Resolve paths relative to this file so they work no matter where the bot is started from
@@ -19,7 +19,7 @@ if os.path.exists(LOGIN_FILE):
         path = os.path.join(CHAR_DIR, f"{name.lower().replace(' ', '_')}.json")
         if os.path.exists(path):
             try:
-                char = Character.from_json(path)
+                char = Dnd35HomebrewCharacter.from_json(path)
                 active_chars[user_key] = char
             except Exception:
                 pass
@@ -31,54 +31,64 @@ class UserCog(commands.Cog):
     @commands.command(name="login")
     async def login(self, ctx, *, target_character: str = None):
         username = f"{ctx.author.name}#{ctx.author.discriminator}"
+
         if not target_character:
             return await ctx.send(HELP_LOGIN)
 
         if username in active_chars:
             char = active_chars[username]
-            return await ctx.send(f"Already logged in as **{char.name}**. Use `!logout` first.")
+            return await ctx.send(
+                f"You're already logged in as **{char.name}**. Use `!logout` first."
+            )
 
-        # Debug info so we can see exactly where it's looking
-        debug = f"Searching in: `{CHAR_DIR}`\n"
         if not os.path.isdir(CHAR_DIR):
-            debug += "Directory does not exist!"
-            return await ctx.send(debug)
+            return await ctx.send("Character directory could not be found.")
 
-        all_json = [f for f in os.listdir(CHAR_DIR) if f.lower().endswith(".json")]
-        debug += f"JSON files found: {all_json or '(none)'}\n"
+        all_json = [
+            f for f in os.listdir(CHAR_DIR)
+            if f.lower().endswith(".json")
+        ]
 
-        # Normalize both sides (spaces ↔ underscores, case)
         def norm(s: str) -> str:
             return s.lower().replace(" ", "_").replace("-", "_").strip()
 
         query = norm(target_character)
-        matches = [f for f in all_json if query in norm(f[:-5])]
 
-        debug += f"Normalized query: `{query}`\n"
-        debug += f"Matches: {matches or '(none)'}"
+        matches = [
+            f for f in all_json
+            if query in norm(f[:-5])
+        ]
 
         if not matches:
-            return await ctx.send(debug)
+            return await ctx.send(
+                f"No character found matching **{target_character}**."
+            )
 
         if len(matches) > 1:
             options = ", ".join(m[:-5] for m in matches)
-            return await ctx.send(debug + f"\nMultiple matches: {options}. Be more specific.")
+            return await ctx.send(
+                f"Multiple characters matched: {options}. Please be more specific."
+            )
 
         filename = matches[0]
         path = os.path.join(CHAR_DIR, filename)
+
         try:
-            char = Character.from_json(path)
+            char = Dnd35HomebrewCharacter.from_json(path)
         except Exception as e:
-            return await ctx.send(debug + f"\nFailed to load: {e}")
+            return await ctx.send(f"Failed to load character: {e}")
 
         active_chars[username] = char
         logins[username] = char.name
+
         os.makedirs(os.path.dirname(LOGIN_FILE), exist_ok=True)
+
         with open(LOGIN_FILE, "w", encoding="utf-8") as f:
             json.dump(logins, f, indent=2)
 
-        classes = ", ".join(f"{c} {lvl}" for c, lvl in char.classes.items()) or "None"
-        await ctx.send(f"Successfully logged in as **{char.name}** ({classes}).\n\n{debug}")
+        await ctx.send(
+            f"Successfully logged in as **{char.name}**!"
+        )
 
     @commands.command(name="logout")
     async def logout(self, ctx):

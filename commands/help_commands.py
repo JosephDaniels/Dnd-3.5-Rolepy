@@ -3,7 +3,7 @@
 ## halp
 
 from discord.ext import commands
-from help_messages import (
+from data.help_messages import (
     HELP_LOGIN_MESSAGE,
     HELP_WHOIS_MESSAGE,
     HELP_ROLL,

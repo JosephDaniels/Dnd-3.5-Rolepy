@@ -1,5 +1,5 @@
-from character.physical_status import ConstitutionStatus
-from character.mental_status import MentalStatus
+from models.character.physical_status import ConstitutionStatus
+from models.character.dnd35homebrew.mental_status import MentalStatus
 from models.status.status_effect import EffectManager
 
 class Entity:

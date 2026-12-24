@@ -1,0 +1,1 @@
+from .character_skills import SKILL_KEY_ABILITIES

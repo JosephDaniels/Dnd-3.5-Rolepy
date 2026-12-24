@@ -2,14 +2,14 @@ import os
 import random
 import json
 from datetime import datetime
-from character.character import Character
-from character.physical_status import PhysicalStatus
-from character.mental_status import MentalStatus
-from character.relationship import Relationship
-from character.reputation import ReputationTracker
+from models.character.dnd35homebrew import Dnd35HomebrewCharacter
+from models.character.physical_status import PhysicalStatus
+from models.character.dnd35homebrew.mental_status import MentalStatus
+from models.character.dnd35homebrew.relationship import Relationship
+from models.character.dnd35homebrew.reputation import ReputationTracker
 from models.games.rolepy_dice import rolld
 
-class NPC(Character):
+class NPC(Dnd35HomebrewCharacter):
     def __init__(self, npc_type: str = None):
         # Initialize base character sheet
         super().__init__(name=npc_type or "NPC")

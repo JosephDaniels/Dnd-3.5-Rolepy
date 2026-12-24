@@ -2,8 +2,8 @@ import openai
 from models.games.rolepy_dice import rolld
 import os
 from commands.scene_commands import scene_registry, scene_descriptions
-from character.mental_status import MentalStatus
-from character.physical_status import PhysicalStatus
+from models.character.dnd35homebrew.mental_status import MentalStatus
+from models.character.physical_status import PhysicalStatus
 
 from discord.ext import commands
 

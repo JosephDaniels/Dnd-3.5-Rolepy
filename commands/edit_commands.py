@@ -1,9 +1,5 @@
-import discord
 from discord.ext import commands
-import json
-import os
-from commands.user_commands import active_chars, CHAR_DIR
-from character.character import Character
+from commands.user_commands import active_chars
 
 pending_edits = {}  # request_id -> dict
 next_id = 1
