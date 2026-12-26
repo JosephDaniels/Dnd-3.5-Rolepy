@@ -1,6 +1,12 @@
 from datetime import datetime
 from main_bot import active_chars
 
+"""
+Creates objective (not up to interpretation) game events.
+
+Subjective versions (subjective character accountings of events are tracked in models/journal.py
+"""
+
 # Events mapping: key -> (stat_name, delta, journal_message)
 EVENT_MAP = {
     "quest_success": ("happiness", +20, "celebrated a grand victory!"),

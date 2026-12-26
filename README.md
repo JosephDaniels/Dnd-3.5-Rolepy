@@ -1,12 +1,12 @@
-# Dnd-3.5-Rolepy
+# Dnd-3.5-Rolepy 
 
-Dnd 3.5 Rolepy Module
+*** This is a hard hats required zone! ***
 
-Last Updated 2026 - 12 - 22
+Last Updated 2026 - 12 - 25 - Christmas!!!
 
 Latest Changelog:
 
-Nothing yet
+I am currently working on making the character creators as robust as possible.
 
 Commands
 

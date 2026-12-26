@@ -28,6 +28,9 @@ class ClassRaceGenderWindow(tk.Toplevel):
         self.gender_var = tk.StringVar()
 
         tk.Label(self, text="Choose your class:", bg="#1e1e1e", fg="white").pack(pady=(10, 0))
+        print("Class values:", self.class_combo["values"])
+        if not self.class_combo["values"]:
+            raise RuntimeError("No classes loaded. Check the class data path.")
         self.class_combo = ttk.Combobox(self, textvariable=self.class_var, values=self.get_class_names(), state="readonly")
         self.class_combo.current(0)
         self.class_combo.pack()

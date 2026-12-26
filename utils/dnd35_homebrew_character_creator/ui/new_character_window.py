@@ -1,11 +1,7 @@
-import sys
-import os
 import tkinter as tk
 from tkinter import messagebox
 
-# Add repo root to sys.path for clean imports
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../')))
-
+from models.npc.name_generator import generate_name
 from utils.dnd35_homebrew_character_creator.ui.class_race_gender_window import ClassRaceGenderWindow
 
 try:
